@@ -136,6 +136,12 @@ app.delete("/api/:store/:id", async (req, res) => {
   res.status(204).end();
 });
 
+// Export complet de la base (équivalent du JSON de sauvegarde)
+app.get("/api/export", async (_req, res) => {
+  const db = await loadDb();
+  res.json(db);
+});
+
 // Simple endpoint to replace the whole DB from a JSON backup (similar au fichier d'export actuel)
 app.post("/api/import", async (req, res) => {
   const payload = req.body;
